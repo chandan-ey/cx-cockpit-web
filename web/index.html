@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="crm_admin_portal">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <title>crm_admin_portal</title>
+  <link rel="manifest" href="manifest.json">
+
+  <script>
+    // Disable back swipe gesture
+    window.addEventListener('gesturestart', function (e) {
+      e.preventDefault(); // Disable 2-finger swipe
+    });
+
+    window.addEventListener("touchstart", function (event) {
+      if (event.touches.length === 1) {
+        event.preventDefault(); // Prevent swipe
+      }
+    }, { passive: false });
+
+    // window.onpopstate = function (event) {
+    //   window.history.pushState(null, '', window.location.href); // Prevent going back
+    // };
+  </script>
+  <style>
+    body {
+      overflow-x: hidden;
+      /* Disables horizontal scroll globally */
+    }
+  </style>
+
+  <script>
+    // Prevent the browser back swipe gesture (for mobile/touch devices)
+    window.addEventListener("touchstart", function (event) {
+      if (event.touches.length === 1) {
+        let touchStartX = event.touches[0].pageX;
+
+        // Listen for touch move to detect swipe direction
+        window.addEventListener("touchmove", function (event) {
+          let touchEndX = event.touches[0].pageX;
+          if (touchStartX > touchEndX) {
+            // Swipe detected (moving left)
+            event.preventDefault();  // Prevent the default swipe action (back navigation)
+          }
+        }, { passive: false });
+      }
+    });
+
+    // Disable right-click menu (optional)
+    window.addEventListener("contextmenu", function (event) {
+      event.preventDefault(); // Prevent right-click context menu
+    });
+
+    // Disable browser's back action through key combination or other browser back mechanisms
+    window.onpopstate = function (event) {
+      history.pushState(null, null, location.href);
+    };
+
+  </script>
+  <script>
+    history.pushState(null, '', document.URL);
+    window.addEventListener('popstate', function (event) {
+      history.pushState(null, '', document.URL);
+    });
+  </script>
+
+  <script type="text/javascript" src="https://alcdn.msauth.net/browser/2.13.1/js/msal-browser.min.js"
+    integrity="sha384-2Vr9MyareT7qv+wLp1zBt78ZWB4aljfCTMUrml3/cxm0W81ahmDOC6uyNmmn0Vrc" crossorigin="anonymous">
+    </script>
+  <script src="assets/msalv2.js"></script>
+</head>
+
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+
+</html>
