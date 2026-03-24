@@ -46,3 +46,6 @@ app.*.map.json
 # FVM Version Cache
 .fvm/
 .fvmrc
+
+# Web dev cockpit zip files
+*web-*.zip
