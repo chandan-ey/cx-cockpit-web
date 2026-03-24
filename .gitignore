@@ -48,4 +48,4 @@ app.*.map.json
 .fvmrc
 
 # Web dev cockpit zip files
-*web-*.zip
+web-*.zip
